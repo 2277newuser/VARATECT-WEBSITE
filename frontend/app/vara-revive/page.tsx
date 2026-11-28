@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Vara Revive | Renovation & Restoration",
   description:
     "Reimagine existing spaces through renovation, restoration and interior remodelling with Vara Revive by VARATECT.",
+  alternates: {
+    canonical: "/vara-revive/",
+  },
 };
 
 const division = {

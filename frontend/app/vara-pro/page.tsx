@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Vara Pro | Architecture & Interiors",
   description:
     "Explore distinctive architecture, bespoke interiors and spatial design through Vara Pro by VARATECT.",
+  alternates: {
+    canonical: "/vara-pro/",
+  },
 };
 
 const division = {

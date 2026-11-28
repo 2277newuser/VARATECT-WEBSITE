@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Contact VARATECT to discuss architecture, interiors, renovation or commercial design.",
+  alternates: {
+    canonical: "/contact/",
+  },
 };
 
 const faqs = [

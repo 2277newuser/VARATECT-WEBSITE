@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "About the Studio",
   description:
     "Learn about VARATECT’s considered approach to architecture, interiors, renovation and commercial design.",
+  alternates: {
+    canonical: "/studio/",
+  },
 };
 
 const principles = [

@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Concept Gallery",
   description:
     "Explore VARATECT concept visualisations across architecture, homes, renovation and commercial design.",
+  alternates: {
+    canonical: "/portfolio/",
+  },
 };
 
 const concepts = [

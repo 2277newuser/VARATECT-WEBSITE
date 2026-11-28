@@ -10,22 +10,30 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://varatect.com"),
   title: {
-    default: "VARATECT | Architecture, Interiors & Design",
+    default: "VARATECT | Architecture & Interior Design in Kerala",
     template: "%s | VARATECT",
   },
-  description: "VARATECT is an architecture and design studio creating thoughtful spaces through architecture, interiors, renovation and commercial design.",
+  description:
+    "Architecture, interior design, home planning and renovation by VARATECT, a design studio serving clients across Kerala.",
   applicationName: "VARATECT",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "VARATECT",
-    title: "VARATECT | Architecture, Interiors & Design",
-    description: "Architecture, interiors, renovation and commercial design shaped around you.",
+    url: "https://varatect.com",
+    title: "VARATECT | Architecture & Interior Design in Kerala",
+    description:
+      "Architecture, interior design, home planning and renovation by VARATECT, serving clients across Kerala.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VARATECT | Architecture, Interiors & Design",
-    description: "Architecture, interiors, renovation and commercial design shaped around you.",
+    title: "VARATECT | Architecture & Interior Design in Kerala",
+    description:
+      "Architecture, interior design, home planning and renovation by VARATECT, serving clients across Kerala.",
   },
 };
 
