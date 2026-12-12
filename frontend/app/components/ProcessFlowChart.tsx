@@ -39,10 +39,6 @@ export default function ProcessFlowChart({
               </span>
             </h2>
           </div>
-          <p className="max-w-[320px] text-sm leading-6 text-[#50574f]">
-            Clear communication and considered choices, from the first
-            conversation to the final details.
-          </p>
         </motion.div>
 
         <div className="process-flow-track relative">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { MaskLine, ScrollProgress } from "./MotionKit";
@@ -12,7 +13,11 @@ type Division = {
   tagline: string;
   summary: string;
   details: string;
+  logo?: string;
+  logoClassName?: string;
   image: string;
+  detailsImage?: string;
+  heroOverlay?: boolean;
   includes: string[];
 };
 
@@ -55,7 +60,9 @@ export default function DivisionPage({ division }: { division: Division }) {
             style={{ backgroundImage: `url("${division.image}")` }}
           />
         </motion.div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+        {division.heroOverlay !== false && (
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+        )}
         <motion.div
           style={{ y: textY }}
           className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-32 md:px-10 md:pb-24"
@@ -69,7 +76,23 @@ export default function DivisionPage({ division }: { division: Division }) {
             VARATECT DIVISION / {division.number}
           </motion.p>
           <h1 className="max-w-5xl text-[clamp(3.5rem,10vw,9rem)] font-light leading-[.9] tracking-[-.065em]">
-            <MaskLine delay={0.15}>{division.name}</MaskLine>
+            <MaskLine delay={0.15}>
+              {division.logo ? (
+                <Image
+                  src={division.logo}
+                  alt={division.name}
+                  width={3308}
+                  height={1182}
+                  sizes="(max-width: 768px) 90vw, 520px"
+                  className={`block h-auto w-full object-contain object-left ${
+                    division.logoClassName ??
+                    "max-w-[520px] lg:-translate-x-[20%]"
+                  }`}
+                />
+              ) : (
+                division.name
+              )}
+            </MaskLine>
             <MaskLine delay={0.35}>
               <span className="block pt-4 text-[clamp(1.2rem,3vw,2.5rem)] font-light italic tracking-normal text-white/75">
                 {division.tagline}
@@ -87,25 +110,48 @@ export default function DivisionPage({ division }: { division: Division }) {
         </motion.div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 md:grid-cols-[.7fr_1.3fr] md:px-10 md:py-32">
-        <motion.div {...fadeUp}>
-          <p className="text-[10px] tracking-[.25em] text-neutral-500">A CLOSER LOOK / {division.number}</p>
-          <h2 className="mt-6 max-w-sm text-4xl font-light leading-tight tracking-[-.05em] md:text-6xl">A space shaped around <span className="italic">you.</span></h2>
-        </motion.div>
-        <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.15 }}>
-          <p className="text-xl font-light leading-[1.7] tracking-[-.02em] md:text-2xl">{division.details}</p>
-          <div className="mt-12 border-t border-black/15 pt-8">
-            <p className="text-[10px] tracking-[.24em]">WHAT WE OFFER</p>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              {division.includes.map((item, i) => (
-                <motion.div key={item} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }} className="flex gap-4 border-b border-black/10 pb-4">
-                  <span className="text-xs text-neutral-400">0{i + 1}</span>
-                  <span className="text-sm">{item}</span>
-                </motion.div>
-              ))}
+      <section
+        className={`relative isolate ${
+          division.detailsImage ? "text-white" : ""
+        }`}
+      >
+        {division.detailsImage && (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-20 bg-cover bg-center"
+              style={{ backgroundImage: `url("${division.detailsImage}")` }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/40 to-black/10"
+            />
+          </>
+        )}
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 md:grid-cols-[.7fr_1.3fr] md:px-10 md:py-32">
+          <motion.div {...fadeUp}>
+            <p className="text-[10px] tracking-[.25em] text-neutral-500">A CLOSER LOOK / {division.number}</p>
+            <h2 className="mt-6 max-w-sm text-4xl font-light leading-tight tracking-[-.05em] md:text-6xl">A space shaped around <span className="italic">you.</span></h2>
+          </motion.div>
+          <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.15 }}>
+            <p className="text-xl font-light leading-[1.7] tracking-[-.02em] md:text-2xl">{division.details}</p>
+            <div
+              className={`mt-12 border-t ${
+                division.detailsImage ? "border-white/20" : "border-black/15"
+              } pt-8`}
+            >
+              <p className="text-[10px] tracking-[.24em]">WHAT WE OFFER</p>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                {division.includes.map((item, i) => (
+                  <motion.div key={item} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }} className={`flex gap-4 border-b ${division.detailsImage ? "border-white/20" : "border-black/10"} pb-4`}>
+                    <span className="text-xs text-neutral-400">0{i + 1}</span>
+                    <span className="text-sm">{item}</span>
+                  </motion.div>
+                ))}
+              </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       <section className="bg-[#26362f] px-5 py-20 text-[#f5f3ed] md:px-10 md:py-28">

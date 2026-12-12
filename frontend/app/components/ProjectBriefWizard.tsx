@@ -1,18 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type ProjectBrief = {
   division: string;
-  spaceType: string;
   location: string;
-  stage: string;
   timeline: string;
   area: string;
-  budget: string;
-  priorities: string[];
-  vision: string;
-  requirements: string;
   name: string;
   email: string;
   phone: string;
@@ -20,50 +15,37 @@ type ProjectBrief = {
 
 const initialBrief: ProjectBrief = {
   division: "",
-  spaceType: "",
   location: "",
-  stage: "",
   timeline: "",
   area: "",
-  budget: "",
-  priorities: [],
-  vision: "",
-  requirements: "",
   name: "",
   email: "",
   phone: "",
 };
 
-const steps = ["Project", "Details", "Your vision", "Your contact"];
+const steps = ["Project", "Details", "Your contact"];
 
 const divisions = [
   {
     name: "Vara Pro",
     detail: "Architecture, interiors & consultancy",
+    logo: "/images/varapro.png",
   },
   {
     name: "Vara Home",
     detail: "Home planning, interiors & landscape",
+    logo: "/images/varahome.png",
   },
   {
     name: "Vara Revive",
     detail: "Renovation, remodelling & restoration",
+    logo: "/images/vararevive.png",
   },
   {
     name: "Vara BIZ",
     detail: "Offices, retail & commercial spaces",
+    logo: "/images/varabis.png",
   },
-];
-
-const priorities = [
-  "Natural light",
-  "Connection to nature",
-  "Flexible spaces",
-  "Low maintenance",
-  "Accessibility",
-  "Brand identity",
-  "Family living",
-  "Something else",
 ];
 
 function formatBrief(brief: ProjectBrief) {
@@ -71,19 +53,9 @@ function formatBrief(brief: ProjectBrief) {
     "VARATECT PROJECT BRIEF",
     "",
     `Service: ${brief.division || "Not specified"}`,
-    `Space type: ${brief.spaceType || "Not specified"}`,
     `Location: ${brief.location || "Not specified"}`,
-    `Project stage: ${brief.stage || "Not specified"}`,
     `Timeline: ${brief.timeline || "Not specified"}`,
     `Approximate area: ${brief.area || "Not specified"}`,
-    `Budget: ${brief.budget || "Not specified"}`,
-    `Priorities: ${brief.priorities.join(", ") || "Not specified"}`,
-    "",
-    "THE VISION",
-    brief.vision || "Not provided",
-    "",
-    "MUST-HAVES OR CONSTRAINTS",
-    brief.requirements || "Not provided",
     "",
     "CONTACT",
     `Name: ${brief.name}`,
@@ -102,24 +74,16 @@ export default function ProjectBriefWizard({
     division: initialDivision,
   }));
   const [step, setStep] = useState(0);
-  const [reviewing, setReviewing] = useState(false);
-  const [copyMessage, setCopyMessage] = useState("");
+  const [submitMessage, setSubmitMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const whatsappNumber =
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
 
   function updateField(
-    field: Exclude<keyof ProjectBrief, "priorities">,
+    field: keyof ProjectBrief,
     value: string,
   ) {
     setBrief((current) => ({ ...current, [field]: value }));
-  }
-
-  function togglePriority(priority: string) {
-    setBrief((current) => ({
-      ...current,
-      priorities: current.priorities.includes(priority)
-        ? current.priorities.filter((item) => item !== priority)
-        : [...current.priorities, priority],
-    }));
   }
 
   function nextStep() {
@@ -127,29 +91,16 @@ export default function ProjectBriefWizard({
     setStep((current) => Math.min(current + 1, steps.length - 1));
   }
 
-  function reviewBrief(event: React.FormEvent<HTMLFormElement>) {
+  function submitBrief(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setReviewing(true);
-    setCopyMessage("");
-  }
-
-  async function copyBrief() {
-    if (!navigator.clipboard?.writeText) {
-      setCopyMessage("Copy isn’t available in this browser. You can open the email draft instead.");
+    if (!/^\d{8,15}$/.test(whatsappNumber)) {
+      setSubmitMessage("WhatsApp is not configured. Please contact the studio directly.");
       return;
     }
 
-    try {
-      await navigator.clipboard.writeText(formatBrief(brief));
-      setCopyMessage("Project brief copied.");
-    } catch {
-      setCopyMessage("Couldn’t copy the brief. Please use the email draft instead.");
-    }
+    const message = encodeURIComponent(formatBrief(brief));
+    window.location.assign(`https://wa.me/${whatsappNumber}?text=${message}`);
   }
-
-  const emailHref = `mailto:studiovaratect@gmail.com?subject=${encodeURIComponent(
-    `Project enquiry — ${brief.division}`,
-  )}&body=${encodeURIComponent(formatBrief(brief))}`;
 
   return (
     <div className="mx-auto max-w-[1040px] rounded-3xl border border-[#26362f]/10 bg-[#f1f5ef] p-5 shadow-[0_16px_50px_rgba(32,35,31,0.07)] sm:p-8 md:p-10">
@@ -159,143 +110,45 @@ export default function ProjectBriefWizard({
             Your project, your way
           </p>
           <h2 className="mt-3 text-2xl font-medium tracking-[-0.05em] sm:text-3xl">
-            {reviewing ? "Review your project brief" : steps[step]}
+            {steps[step]}
           </h2>
         </div>
-        {!reviewing && (
-          <p className="text-xs text-[#74756e]">
-            Step {step + 1} of {steps.length}
-          </p>
-        )}
+        <p className="text-xs text-[#74756e]">
+          Step {step + 1} of {steps.length}
+        </p>
       </div>
 
-      {!reviewing && (
-        <>
+      <>
+        <div
+          role="progressbar"
+          aria-label="Project brief progress"
+          aria-valuemin={1}
+          aria-valuemax={steps.length}
+          aria-valuenow={step + 1}
+          className="mt-6 h-1.5 overflow-hidden rounded-full bg-[#d5dfd3]"
+        >
           <div
-            role="progressbar"
-            aria-label="Project brief progress"
-            aria-valuemin={1}
-            aria-valuemax={steps.length}
-            aria-valuenow={step + 1}
-            className="mt-6 h-1.5 overflow-hidden rounded-full bg-[#d5dfd3]"
-          >
-            <div
-              className="h-full rounded-full bg-[#526c4e] transition-[width] duration-300"
-              style={{ width: `${((step + 1) / steps.length) * 100}%` }}
-            />
-          </div>
-
-          <ol className="mt-4 grid grid-cols-4 gap-2" aria-label="Project brief steps">
-            {steps.map((label, index) => (
-              <li
-                key={label}
-                aria-current={index === step ? "step" : undefined}
-                className={`text-[9px] uppercase tracking-[0.08em] sm:text-[10px] ${
-                  index <= step ? "text-[#354b37]" : "text-[#92978f]"
-                }`}
-              >
-                <span className="mr-1 font-medium">0{index + 1}</span>
-                {label}
-              </li>
-            ))}
-          </ol>
-        </>
-      )}
-
-      {reviewing ? (
-        <div className="mt-8">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <ReviewCard
-              title="Project"
-              rows={[
-                ["Service", brief.division],
-                ["Space", brief.spaceType],
-                ["Location", brief.location],
-                ["Stage", brief.stage],
-              ]}
-              onEdit={() => {
-                setReviewing(false);
-                setStep(0);
-              }}
-            />
-            <ReviewCard
-              title="Timeline & scale"
-              rows={[
-                ["Timeline", brief.timeline],
-                ["Approximate area", brief.area],
-                ["Budget", brief.budget],
-              ]}
-              onEdit={() => {
-                setReviewing(false);
-                setStep(1);
-              }}
-            />
-            <ReviewCard
-              title="Vision"
-              rows={[
-                ["Priorities", brief.priorities.join(", ")],
-                ["What matters", brief.vision],
-                ["Must-haves", brief.requirements],
-              ]}
-              onEdit={() => {
-                setReviewing(false);
-                setStep(2);
-              }}
-            />
-            <ReviewCard
-              title="Your contact"
-              rows={[
-                ["Name", brief.name],
-                ["Email", brief.email],
-                ["Phone", brief.phone],
-              ]}
-              onEdit={() => {
-                setReviewing(false);
-                setStep(3);
-              }}
-            />
-          </div>
-
-          <div className="mt-8 flex flex-col gap-4 border-t border-[#26362f]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-xs leading-5 text-[#74756e]">
-              Your answers stay in this browser until you open your email app.
-              Review the draft there and attach plans or inspiration images if
-              you have them.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={copyBrief}
-                className="rounded-full border border-[#26362f]/20 px-5 py-3 text-xs font-medium text-[#26362f] transition-colors hover:bg-[#dfe9df]"
-              >
-                Copy brief
-              </button>
-              <a
-                href={emailHref}
-                className="rounded-full bg-[#26362f] px-5 py-3 text-center text-xs font-medium text-white transition-colors hover:bg-[#526c4e]"
-              >
-                Open email draft
-              </a>
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p aria-live="polite" className="text-xs text-[#526c4e]">
-              {copyMessage}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setReviewing(false);
-                setStep(0);
-              }}
-              className="text-xs text-[#526c4e] underline decoration-[#526c4e]/40 underline-offset-4 hover:decoration-[#526c4e]"
-            >
-              Edit answers
-            </button>
-          </div>
+            className="h-full rounded-full bg-[#526c4e] transition-[width] duration-300"
+            style={{ width: `${((step + 1) / steps.length) * 100}%` }}
+          />
         </div>
-      ) : (
-        <form ref={formRef} onSubmit={reviewBrief} className="mt-8">
+
+        <ol className="mt-4 grid grid-cols-3 gap-2" aria-label="Project brief steps">
+          {steps.map((label, index) => (
+            <li
+              key={label}
+              aria-current={index === step ? "step" : undefined}
+              className={`text-[9px] uppercase tracking-[0.08em] sm:text-[10px] ${
+                index <= step ? "text-[#354b37]" : "text-[#92978f]"
+              }`}
+            >
+              <span className="mr-1 font-medium">0{index + 1}</span>
+              {label}
+            </li>
+          ))}
+        </ol>
+
+        <form ref={formRef} onSubmit={submitBrief} className="mt-8">
           {step === 0 && (
             <fieldset>
               <legend className="text-sm font-medium">
@@ -313,15 +166,38 @@ export default function ProjectBriefWizard({
                       value={division.name}
                       required
                       checked={brief.division === division.name}
-                      onChange={(event) =>
-                        updateField("division", event.target.value)
-                      }
+                      onChange={(event) => {
+                        updateField("division", event.target.value);
+                        setStep(1);
+                      }}
                       className="peer sr-only"
                     />
-                    <span className="block rounded-2xl border border-[#26362f]/10 bg-white/70 p-4 transition-colors peer-checked:border-[#526c4e] peer-checked:bg-[#dfe9df] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#526c4e]">
-                      <span className="block text-sm font-medium">
-                        {division.name}
+                    <span className="relative block rounded-2xl border border-[#26362f]/10 bg-white/70 p-4 transition-colors peer-checked:border-[#526c4e] peer-checked:bg-[#dfe9df] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#526c4e]">
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-[#526c4e] text-white transition-all duration-200 motion-reduce:transition-none ${
+                          brief.division === division.name
+                            ? "scale-100 opacity-100"
+                            : "scale-75 opacity-0"
+                        }`}
+                      >
+                        <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                          <path
+                            d="m5 10 3.2 3.2L15 6.5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
                       </span>
+                      <Image
+                        src={division.logo}
+                        alt={`${division.name} logo`}
+                        width={140}
+                        height={50}
+                        className="h-8 w-36 object-contain object-left"
+                      />
                       <span className="mt-1 block text-xs text-[#74756e]">
                         {division.detail}
                       </span>
@@ -330,25 +206,6 @@ export default function ProjectBriefWizard({
                 ))}
               </div>
 
-              <label className="mt-6 block">
-                <span className="text-xs font-medium">What kind of space is it?</span>
-                <select
-                  required
-                  value={brief.spaceType}
-                  onChange={(event) =>
-                    updateField("spaceType", event.target.value)
-                  }
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm text-[#20231f] outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                >
-                  <option value="">Choose a space type</option>
-                  <option>House or villa</option>
-                  <option>Apartment</option>
-                  <option>Office or workspace</option>
-                  <option>Retail or showroom</option>
-                  <option>Restaurant or hospitality</option>
-                  <option>Other</option>
-                </select>
-              </label>
             </fieldset>
           )}
 
@@ -367,24 +224,6 @@ export default function ProjectBriefWizard({
                   autoComplete="address-level2"
                   className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
                 />
-              </label>
-
-              <label>
-                <span className="text-xs font-medium">
-                  Which stage are you at?
-                </span>
-                <select
-                  required
-                  value={brief.stage}
-                  onChange={(event) => updateField("stage", event.target.value)}
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                >
-                  <option value="">Choose a stage</option>
-                  <option>Exploring ideas</option>
-                  <option>Site or property identified</option>
-                  <option>Already own or occupy the space</option>
-                  <option>Ready to begin design</option>
-                </select>
               </label>
 
               <label>
@@ -419,91 +258,10 @@ export default function ProjectBriefWizard({
                 />
               </label>
 
-              <label>
-                <span className="text-xs font-medium">
-                  Budget range <span className="text-[#8b9087]">(optional)</span>
-                </span>
-                <input
-                  value={brief.budget}
-                  onChange={(event) =>
-                    updateField("budget", event.target.value)
-                  }
-                  placeholder="A rough range or “not decided”"
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
-              </label>
             </div>
           )}
 
           {step === 2 && (
-            <div>
-              <fieldset>
-                <legend className="text-sm font-medium">
-                  What matters most in your space?
-                </legend>
-                <p className="mt-1 text-xs text-[#74756e]">
-                  Pick any that feel right. You can add your own thoughts below.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {priorities.map((priority) => {
-                    const selected = brief.priorities.includes(priority);
-                    return (
-                      <button
-                        key={priority}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => togglePriority(priority)}
-                        className={`rounded-full border px-4 py-2.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#526c4e] ${
-                          selected
-                            ? "border-[#526c4e] bg-[#526c4e] text-white"
-                            : "border-[#26362f]/15 bg-white/70 text-[#3d443d] hover:bg-[#dfe9df]"
-                        }`}
-                      >
-                        {priority}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <label className="mt-7 block">
-                <span className="text-xs font-medium">
-                  Tell us about your vision
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-[#74756e]">
-                  What should the space feel like? What would you like it to do
-                  for you?
-                </span>
-                <textarea
-                  value={brief.vision}
-                  onChange={(event) => updateField("vision", event.target.value)}
-                  maxLength={700}
-                  rows={4}
-                  placeholder="Share whatever is on your mind—even if your ideas are still taking shape."
-                  className="mt-2 w-full resize-y rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm leading-6 outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
-              </label>
-
-              <label className="mt-5 block">
-                <span className="text-xs font-medium">
-                  Must-haves or things to work around{" "}
-                  <span className="text-[#8b9087]">(optional)</span>
-                </span>
-                <textarea
-                  value={brief.requirements}
-                  onChange={(event) =>
-                    updateField("requirements", event.target.value)
-                  }
-                  maxLength={500}
-                  rows={3}
-                  placeholder="Existing features, practical needs, accessibility, or inspiration links."
-                  className="mt-2 w-full resize-y rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm leading-6 outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
-              </label>
-            </div>
-          )}
-
-          {step === 3 && (
             <div className="grid gap-5 sm:grid-cols-2">
               <label>
                 <span className="text-xs font-medium">Your name</span>
@@ -545,8 +303,8 @@ export default function ProjectBriefWizard({
             </div>
           )}
 
-          <div className="mt-8 flex items-center justify-between border-t border-[#26362f]/10 pt-6">
-            {step > 0 ? (
+          {step > 0 && (
+            <div className="mt-8 flex items-center justify-between border-t border-[#26362f]/10 pt-6">
               <button
                 type="button"
                 onClick={() => setStep((current) => Math.max(current - 1, 0))}
@@ -554,66 +312,32 @@ export default function ProjectBriefWizard({
               >
                 Back
               </button>
-            ) : (
-              <span />
-            )}
 
-            {step < steps.length - 1 ? (
-              <button
-                type="button"
-                onClick={nextStep}
-                className="rounded-full bg-[#26362f] px-6 py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#526c4e]"
-              >
-                Continue
-              </button>
-            ) : (
-              <button
-                type="submit"
-                className="rounded-full bg-[#26362f] px-6 py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#526c4e]"
-              >
-                Review your brief
-              </button>
-            )}
-          </div>
+              {step < steps.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={nextStep}
+                  className="rounded-full bg-[#26362f] px-6 py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#526c4e]"
+                >
+                  Continue
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#26362f] px-6 py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#526c4e]"
+                >
+                  Continue to WhatsApp
+                </button>
+              )}
+            </div>
+          )}
+          {submitMessage && (
+            <p role="status" className="mt-4 text-sm text-red-700">
+              {submitMessage}
+            </p>
+          )}
         </form>
-      )}
+      </>
     </div>
-  );
-}
-
-function ReviewCard({
-  title,
-  rows,
-  onEdit,
-}: {
-  title: string;
-  rows: [string, string][];
-  onEdit: () => void;
-}) {
-  return (
-    <section className="rounded-2xl border border-[#26362f]/10 bg-white/70 p-5">
-      <div className="flex items-center justify-between gap-4">
-        <h3 className="text-sm font-medium">{title}</h3>
-        <button
-          type="button"
-          onClick={onEdit}
-          className="text-[10px] font-medium text-[#526c4e] underline decoration-[#526c4e]/40 underline-offset-4 hover:decoration-[#526c4e]"
-        >
-          Edit
-        </button>
-      </div>
-      <dl className="mt-4 space-y-3">
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-[10px] uppercase tracking-[0.08em] text-[#858a82]">
-              {label}
-            </dt>
-            <dd className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-[#414740]">
-              {value || "Not provided"}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
   );
 }
