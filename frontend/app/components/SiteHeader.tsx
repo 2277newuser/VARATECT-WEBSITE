@@ -20,7 +20,7 @@ export default function SiteHeader() {
 
   return (
     <header className="site-header sticky top-0 z-50 border-b border-[#20231f]/10 bg-[#e8efe7]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-[13px] sm:px-8 lg:px-14">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-[13px] sm:px-8 lg:py-4 lg:px-14">
         <Link
           href="/"
           aria-label="VARATECT home"
@@ -32,13 +32,13 @@ export default function SiteHeader() {
             width={2139}
             height={1266}
             sizes="68px"
-            className="site-header-logo h-10 w-auto object-contain"
+            className="site-header-logo h-10 w-auto object-contain lg:h-12"
           />
           <span className="leading-none">
-            <span className="site-header-wordmark block text-[16px] font-semibold tracking-[0.14em] text-[#26362f]">
+            <span className="site-header-wordmark block text-[16px] font-semibold tracking-[0.14em] text-[#26362f] lg:text-[18px]">
               VARATECT
             </span>
-            <span className="site-header-descriptor mt-1.5 block text-[9px] uppercase tracking-[0.14em] text-[#4f5a50]">
+            <span className="site-header-descriptor mt-1.5 block text-[9px] uppercase tracking-[0.14em] text-[#4f5a50] lg:text-[10px]">
               Architecture &amp; design
             </span>
           </span>
@@ -46,7 +46,7 @@ export default function SiteHeader() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-7 text-[11px] tracking-[0.04em] lg:flex"
+          className="hidden items-center gap-7 text-xs tracking-[0.04em] lg:flex xl:gap-9"
         >
           {links.map((link) => (
             <Link
@@ -62,7 +62,7 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/contact"
-            className="site-header-cta hidden items-center rounded-full bg-[#26362f] px-5 py-3 text-[10px] font-medium tracking-[0.04em] text-white transition-colors hover:bg-[#526c4e] md:inline-flex"
+            className="site-header-cta hidden items-center rounded-full bg-[#26362f] px-5 py-3 text-[10px] font-medium tracking-[0.04em] text-white transition-colors hover:bg-[#526c4e] md:inline-flex lg:px-6 lg:py-4 lg:text-[11px]"
           >
             Start a project
           </Link>
@@ -72,7 +72,7 @@ export default function SiteHeader() {
             aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
             aria-pressed={darkMode}
             onClick={toggleTheme}
-            className="site-theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#20231f]/15 transition-colors hover:bg-[#dfe9df]"
+            className="site-theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#20231f]/15 transition-colors hover:bg-[#dfe9df] lg:h-11 lg:w-11"
           >
             {darkMode ? (
               <svg

@@ -16,7 +16,11 @@ const division = {
   "tagline": "Your Dream, Our Design",
   "summary": "Thoughtfully designed homes shaped around your lifestyle, aspirations and individuality.",
   "details": "Vara Home is dedicated to creating thoughtfully designed homes that reflect your lifestyle, aspirations and individuality. From initial planning and architectural design to interiors and landscape design, we transform your dream of a home into a meaningful living experience. Every space is designed with creativity, functionality and attention to detail.",
-  "image": "/images/varatect-residential-visualisation.webp",
+  "logo": "/images/varahome.png",
+  "logoClassName": "max-w-[680px]",
+  "image": "/images/background%20leaves%20varatect.jpg.jpeg",
+  "detailsImage": "/images/background%20leaves%20varatect.jpg.jpeg",
+  "heroOverlay": true,
   "includes": [
     "Initial home planning",
     "Architectural design",

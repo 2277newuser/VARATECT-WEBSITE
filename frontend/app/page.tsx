@@ -17,6 +17,7 @@ const services = [
     href: "/vara-pro",
     image: "/images/varatect-facade-concept.webp",
     imageAlt: "Contemporary architectural facade concept",
+    logo: "/images/varapro.png",
   },
   {
     number: "02",
@@ -27,6 +28,7 @@ const services = [
     href: "/vara-home",
     image: "/images/varatect-residential-visualisation.webp",
     imageAlt: "Residential architecture surrounded by greenery",
+    logo: "/images/varahome.png",
   },
   {
     number: "03",
@@ -37,6 +39,7 @@ const services = [
     href: "/vara-revive",
     image: "/images/varatect-entry-concept.webp",
     imageAlt: "Refined architectural entry concept",
+    logo: "/images/vararevive.png",
   },
   {
     number: "04",
@@ -47,33 +50,34 @@ const services = [
     href: "/vara-biz",
     image: "/images/varatect-commercial-visualisation.webp",
     imageAlt: "Contemporary commercial architecture visualisation",
+    logo: "/images/varabis.png",
   },
 ];
 
 const process = [
   {
     number: "01",
-    title: "Listen",
+    title: "TALK",
     description:
-      "We start with a conversation about your needs, your vision and the potential of your space.",
+      "Every project begins with a conversation. We understand your ideas, needs and expectations.",
   },
   {
     number: "02",
-    title: "Explore",
+    title: "THINK",
     description:
-      "Together, we discover ideas and shape a clear design direction for your project.",
+      "We study the site, explore possibilities and find the right design direction.",
   },
   {
     number: "03",
-    title: "Develop",
+    title: "VARA",
     description:
-      "We refine the concept into thoughtful plans, material choices and meaningful details.",
+      "Ideas take shape through drawings, concepts and thoughtful design decisions.",
   },
   {
     number: "04",
-    title: "Bring to life",
+    title: "TRANSFORM",
     description:
-      "We help turn the design into a considered space, right down to the finishing touches.",
+      "We bring the design into reality, turning ideas into meaningful spaces.",
   },
 ];
 
@@ -121,7 +125,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden"
         >
           <Image
-            src="/images/varatect-introduction.jpg"
+            src="/images/background%20leaves%20varatect.jpg.jpeg"
             alt=""
             fill
             priority
@@ -129,30 +133,22 @@ export default function Home() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="home-leaf-overlay absolute inset-0 bg-gradient-to-r from-[#e8efe7]/62 via-[#e8efe7]/78 to-[#e8efe7]/88" />
+          <div className="home-leaf-overlay absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
         </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="home-hero-copy relative z-10 py-3 md:py-8"
+          className="home-hero-copy relative z-10 py-3 text-white md:py-8"
         >
-          <p className="mb-7 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#435546]">
-            <span className="h-px w-8 bg-[#526c4e]" />
-            Architecture · Interiors · Spatial design
-          </p>
           <h1 className="max-w-[680px] text-[clamp(3.35rem,6vw,6.6rem)] font-medium leading-[0.9] tracking-[-0.075em]">
             Your space,
             <br />
             our{" "}
-            <span className="font-serif font-normal italic text-[#526c4e]">
+            <span className="font-serif font-normal italic text-[#dce7d7]">
               വര
             </span>
           </h1>
-          <p className="mt-7 max-w-[420px] text-[15px] leading-7 text-[#454d46] sm:text-base">
-            Architecture, interiors and thoughtful design to help you create,
-            transform and improve your space.
-          </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link
               href="/contact"
@@ -162,15 +158,10 @@ export default function Home() {
             </Link>
             <Link
               href="/portfolio"
-              className="home-hero-secondary border-b border-[#20231f]/40 pb-1.5 text-xs text-[#343b35] transition-colors hover:border-[#526c4e] hover:text-[#526c4e]"
+              className="home-hero-secondary border-b border-white/45 pb-1.5 text-xs text-white/85 transition-colors hover:border-white hover:text-white"
             >
               Explore concepts
             </Link>
-          </div>
-          <div className="home-hero-metrics mt-12 flex items-center gap-4 border-t border-[#20231f]/25 pt-5 text-[11px] uppercase tracking-[0.1em] text-[#4f574f] sm:mt-16">
-            <span className="font-medium text-[#526c4e]">01 — 04</span>
-            <span className="home-hero-metric-rule h-px w-10 bg-[#20231f]/20" />
-            <span>One studio, many possibilities</span>
           </div>
         </motion.div>
 
@@ -211,29 +202,33 @@ export default function Home() {
       <section id="studio" className="scroll-mt-24 bg-[#dfe9df]">
         <div className="mx-auto grid max-w-[1440px] gap-9 px-5 py-16 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-24 lg:px-14 lg:py-28">
           <motion.div {...reveal}>
-            <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.16em] text-[#526c4e]">
-              The studio
-            </p>
             <h2 className="max-w-[540px] text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[0.98] tracking-[-0.065em]">
-              Good design
+              Every line has
               <br />
-              feels like{" "}
+              a{" "}
               <span className="font-serif font-normal italic text-[#526c4e]">
-                belonging.
+                reason.
+              </span>
+              <br />
+              Every space has
+              <br />
+              a{" "}
+              <span className="font-serif font-normal italic text-[#526c4e]">
+                purpose.
               </span>
             </h2>
           </motion.div>
           <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.12 }}>
             <p className="max-w-[680px] text-xl leading-[1.55] tracking-[-0.025em] text-[#373c36] sm:text-2xl">
-              We help people create, transform and improve their spaces through
-              architecture, interiors, renovation and commercial design.
+              We design spaces that respond to the people who use them, the
+              sites they belong to and the way they need to function.
             </p>
             <p className="mt-5 max-w-[640px] text-sm leading-7 text-[#4f574f]">
-              We are passionate about exploring architecture, experimenting
-              with ideas and discovering new possibilities through design. We
-              believe every space has potential, and work closely with clients
-              to develop thoughtful plans, unique concepts and meaningful
-              design solutions.
+              At Varatect, we work across architecture, interiors, renovation
+              and commercial design. From planning a new home to transforming
+              an existing space, we focus on understanding requirements, making
+              the best use of available space and developing practical design
+              solutions. Every design decision starts with a reason.
             </p>
             <Link
               href="#approach"
@@ -258,16 +253,15 @@ export default function Home() {
               What we do
             </p>
             <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-none tracking-[-0.065em]">
-              Different needs.
+              Four Capsules.
               <br className="sm:hidden" />{" "}
               <span className="font-serif font-normal italic text-[#526c4e]">
-                One thoughtful approach.
+                One design philosophy.
               </span>
             </h2>
           </div>
           <p className="max-w-[330px] text-sm leading-6 text-[#50574f]">
-            Explore the part of the studio that feels right for your next
-            project.
+            First, find your capsule. Then, let&apos;s talk design.
           </p>
         </motion.div>
 
@@ -297,9 +291,15 @@ export default function Home() {
                   <span className="absolute left-4 top-4 rounded-full bg-[#e8efe7]/95 px-3 py-1.5 text-[9px] font-medium tracking-[0.12em] text-[#555950] shadow-sm">
                     Concept · {service.number} / 04
                   </span>
-                  <h3 className="absolute bottom-5 left-5 text-2xl font-medium tracking-[-0.045em] text-[#fffaf3] sm:text-[1.7rem]">
-                    {service.name}
-                  </h3>
+                  <span className="pointer-events-none absolute bottom-4 left-4 flex h-12 w-40 items-center justify-center transition-transform duration-300 ease-out group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none">
+                    <Image
+                      src={service.logo}
+                      alt={`${service.name} logo`}
+                      width={140}
+                      height={50}
+                      className="h-full w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+                    />
+                  </span>
                   <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#e8efe7] text-[#26362f] transition-colors group-hover:bg-[#526c4e] group-hover:text-white">
                     <ArrowIcon className="h-4 w-4" />
                   </span>
@@ -325,18 +325,17 @@ export default function Home() {
               Our point of view
             </p>
             <h2 className="max-w-[760px] text-[clamp(2.8rem,6.2vw,6rem)] font-medium leading-[0.95] tracking-[-0.07em]">
-              The details are
-              <br />
-              what make a place
+              EXPLORE OUR
               <br />
               <span className="font-serif font-normal italic text-[#c5d5bd]">
-                feel like yours.
+                PROJECTS
               </span>
             </h2>
             <p className="mt-6 max-w-[490px] text-sm leading-7 text-white/65">
-              We bring big ideas and the little decisions together. Every
-              material, proportion and detail has a part to play in making a
-              space feel complete.
+              Every vara we draw tells a different story. Explore our
+              architectural designs, transformations and completed works, each
+              shaped by its own requirements, site conditions and design
+              approach.
             </p>
           </motion.div>
           <motion.div
