@@ -6,7 +6,7 @@ import { createPageMetadata } from "../seo";
 
 export const metadata = createPageMetadata(
   "Architect in Pathanamthitta",
-  "Looking for an architect in Pathanamthitta? VARATECT offers home architecture, interiors, renovation and commercial design across Kerala.",
+  "Looking for an architect in Pathanamthitta? VARATECT offers architecture, interior, landscape, renovation and commercial design across Kerala.",
   "/architect-in-pathanamthitta/",
 );
 
@@ -24,6 +24,13 @@ const services = [
       "Coordinate interior spaces with the architecture, use of each room and your preferred character.",
     href: "/vara-pro/",
     label: "Explore Vara Pro",
+  },
+  {
+    title: "Landscape design",
+    description:
+      "Shape outdoor spaces around the home, site, planting, circulation and Kerala's climate.",
+    href: "/vara-home/",
+    label: "Explore Vara Home",
   },
   {
     title: "Renovation & remodelling",
@@ -88,15 +95,16 @@ export default function PathanamthittaArchitecturePage() {
             Architecture · Pathanamthitta · Kerala
           </p>
           <h1 className="mt-5 max-w-3xl text-[clamp(2.5rem,5vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-            Architecture &amp; Interior Design in{" "}
+            Architecture, Interior &amp; Landscape Design in{" "}
             <span className="font-serif font-normal italic text-[#526c4e]">
               Pathanamthitta.
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-[#5e635c]">
             Looking for an architect in Pathanamthitta? VARATECT offers
-            architecture, home planning, interior design, renovation and
-            commercial design for projects in Pathanamthitta and across Kerala.
+            architecture, home planning, interior and landscape design,
+            renovation and commercial design for projects in Pathanamthitta and
+            across Kerala.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#6b6e67]">
             Whether you are starting with a new plot, improving an existing
@@ -135,7 +143,7 @@ export default function PathanamthittaArchitecturePage() {
           <h2 className="mt-4 max-w-3xl text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.06em]">
             Architecture and design for different kinds of projects.
           </h2>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {services.map((service, index) => (
               <article
                 key={service.title}
