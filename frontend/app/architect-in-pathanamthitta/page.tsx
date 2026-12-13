@@ -83,6 +83,11 @@ const faqs = [
       "Fees depend on the project area, complexity and services required. Share your location and project brief with VARATECT to discuss an appropriate scope and fee proposal.",
   },
   {
+    question: "How do I choose the best architecture firm in Kerala?",
+    answer:
+      "The right fit depends on your project type, site, priorities and budget. Compare relevant portfolio work, clarify which examples are concepts or completed projects, and ask about credentials, deliverables, communication and fees. VARATECT provides architecture and design consultancy for residential, commercial and renovation projects in Pathanamthitta and across Kerala.",
+  },
+  {
     question:
       "Can architecture, interiors and landscape design be planned together?",
     answer:
