@@ -6,7 +6,7 @@ import { createPageMetadata } from "../seo";
 
 export const metadata = createPageMetadata(
   "Architect in Pathanamthitta",
-  "Looking for an architect in Pathanamthitta? VARATECT offers architecture, interior, landscape, renovation and commercial design across Kerala.",
+  "Looking for an architect or interior designer in Pathanamthitta? VARATECT offers house planning, landscape design, renovation and commercial design across Kerala.",
   "/architect-in-pathanamthitta/",
 );
 
@@ -68,19 +68,30 @@ const considerations = [
 
 const faqs = [
   {
-    question: "Do you take architecture projects in Pathanamthitta?",
+    question: "Do you design house plans in Pathanamthitta?",
     answer:
-      "VARATECT welcomes enquiries for residential, renovation, interior and commercial design projects in Pathanamthitta. Share your location and project brief so the studio can discuss the scope and next steps.",
+      "VARATECT offers residential architecture and home planning in Pathanamthitta. We begin by understanding your plot, priorities and project brief before discussing the design scope.",
+  },
+  {
+    question: "Do you offer interior design in Pathanamthitta?",
+    answer:
+      "Yes. Interior design can be coordinated with the home's layout, lighting, storage, materials and the way each room will be used.",
+  },
+  {
+    question: "How much do architect fees cost in Kerala?",
+    answer:
+      "Fees depend on the project area, complexity and services required. Share your location and project brief with VARATECT to discuss an appropriate scope and fee proposal.",
+  },
+  {
+    question:
+      "Can architecture, interiors and landscape design be planned together?",
+    answer:
+      "Yes. Coordinating these disciplines early can help connect the home's layout, interior spaces and outdoor areas while responding to the site and climate.",
   },
   {
     question: "What should I prepare before contacting an architect?",
     answer:
       "A rough idea of the site or existing space, what you hope to change, your priorities and any timing you have in mind is a useful start. You can contact us even if your plans are still taking shape.",
-  },
-  {
-    question: "Can architecture and interior design be planned together?",
-    answer:
-      "Yes. Discussing architecture and interiors together can help align the layout, circulation, storage, lighting and material direction from an early stage.",
   },
 ];
 
