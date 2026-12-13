@@ -5,7 +5,7 @@ import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Concept Gallery",
+  title: "Projects & Concepts",
   description:
     "Explore VARATECT concept visualisations across architecture, homes, renovation and commercial design.",
   alternates: {
@@ -55,11 +55,11 @@ export default function PortfolioPage() {
 
       <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-16 sm:px-8 md:pb-14 md:pt-24 lg:px-14">
         <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#66785e]">
-          Concept gallery
+          Projects &amp; concepts
         </p>
         <div className="mt-5 grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-          <h1 className="max-w-4xl text-[clamp(3rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.075em]">
-            Ideas for spaces with{" "}
+          <h1 className="max-w-4xl text-[clamp(2.75rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.06em]">
+            Design ideas for spaces with{" "}
             <span className="font-serif font-normal italic text-[#526c4e]">
               purpose.
             </span>

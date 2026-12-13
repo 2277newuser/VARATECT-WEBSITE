@@ -141,7 +141,7 @@ export default function Home() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="home-hero-copy relative z-10 py-3 text-white md:py-8"
         >
-          <h1 className="max-w-[680px] text-[clamp(3.35rem,6vw,6.6rem)] font-medium leading-[0.9] tracking-[-0.075em]">
+          <h1 className="max-w-[680px] text-[clamp(2.75rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.06em]">
             Your space,
             <br />
             our{" "}
@@ -203,38 +203,29 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1440px] gap-9 px-5 py-16 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-24 lg:px-14 lg:py-28">
           <motion.div {...reveal}>
             <h2 className="max-w-[540px] text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[0.98] tracking-[-0.065em]">
-              Every line has
+              Your Space,
               <br />
-              a{" "}
+              Our{" "}
               <span className="font-serif font-normal italic text-[#526c4e]">
-                reason.
-              </span>
-              <br />
-              Every space has
-              <br />
-              a{" "}
-              <span className="font-serif font-normal italic text-[#526c4e]">
-                purpose.
+                Vara.
               </span>
             </h2>
           </motion.div>
           <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.12 }}>
             <p className="max-w-[680px] text-xl leading-[1.55] tracking-[-0.025em] text-[#373c36] sm:text-2xl">
-              We design spaces that respond to the people who use them, the
-              sites they belong to and the way they need to function.
+              At Varatect Architecture Studio, we believe every space has the
+              potential to become something meaningful.
             </p>
             <p className="mt-5 max-w-[640px] text-sm leading-7 text-[#4f574f]">
-              At Varatect, we work across architecture, interiors, renovation
-              and commercial design. From planning a new home to transforming
-              an existing space, we focus on understanding requirements, making
-              the best use of available space and developing practical design
-              solutions. Every design decision starts with a reason.
+              We create thoughtful architecture and interiors for residential,
+              commercial and renovation projects, shaped around the people who
+              use them.
             </p>
             <Link
-              href="#approach"
+              href="/studio/"
               className="mt-8 inline-flex items-center gap-3 text-[11px] font-medium text-[#26362f] transition-colors hover:text-[#526c4e]"
             >
-              How we work <ArrowIcon className="h-4 w-4" />
+              About our studio <ArrowIcon className="h-4 w-4" />
             </Link>
           </motion.div>
         </div>
@@ -324,7 +315,7 @@ export default function Home() {
             <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.18em] text-[#c5d5bd]">
               Our point of view
             </p>
-            <h2 className="max-w-[760px] text-[clamp(2.8rem,6.2vw,6rem)] font-medium leading-[0.95] tracking-[-0.07em]">
+            <h2 className="max-w-[760px] text-[clamp(2.5rem,5.2vw,4.75rem)] font-medium leading-[0.98] tracking-[-0.06em]">
               EXPLORE OUR
               <br />
               <span className="font-serif font-normal italic text-[#c5d5bd]">
@@ -332,9 +323,8 @@ export default function Home() {
               </span>
             </h2>
             <p className="mt-6 max-w-[490px] text-sm leading-7 text-white/65">
-              Every vara we draw tells a different story. Explore our
-              architectural designs, transformations and completed works, each
-              shaped by its own requirements, site conditions and design
+              Explore our architectural concepts and transformation ideas,
+              each shaped by its own requirements, site conditions and design
               approach.
             </p>
           </motion.div>
@@ -366,7 +356,7 @@ export default function Home() {
             <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.18em] text-white/70">
               Have a project in mind?
             </p>
-            <h2 className="max-w-[830px] text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.92] tracking-[-0.075em]">
+            <h2 className="max-w-[830px] text-[clamp(2.5rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.06em]">
               Let&apos;s make
               <br />
               space for{" "}

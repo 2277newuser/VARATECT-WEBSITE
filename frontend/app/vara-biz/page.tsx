@@ -16,10 +16,7 @@ const division = {
   "tagline": "Your Brand, Our Balance.",
   "summary": "Innovative commercial spaces that reflect your brand and business vision.",
   "details": "Vara BIZ focuses on designing innovative commercial spaces that reflect your brand identity and business vision. From offices, retail outlets and showrooms to restaurants and other business environments, we create spaces that balance aesthetics, functionality and customer experience. Every project is an opportunity to translate your brand into a physical environment.",
-  "logo": "/images/varabis.png",
-  "logoClassName": "max-w-[900px]",
-  "image": "/images/background%20leaves%20varatect.jpg.jpeg",
-  "detailsImage": "/images/background%20leaves%20varatect.jpg.jpeg",
+  "image": "/images/varatect-commercial-visualisation.webp",
   "heroOverlay": true,
   "includes": [
     "Office design",

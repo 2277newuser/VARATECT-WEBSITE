@@ -7,9 +7,9 @@ import { useSiteTheme } from "./ThemeProvider";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Studio", href: "/studio" },
-  { label: "Divisions", href: "/#services" },
-  { label: "Concepts", href: "/portfolio" },
+  { label: "Capsules", href: "/capsules/" },
+  { label: "Projects", href: "/portfolio/" },
+  { label: "About us", href: "/studio/" },
   { label: "Contact", href: "/contact" },
 ];
 

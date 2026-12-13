@@ -47,7 +47,7 @@ export default function ContactPage() {
           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#66785e]">
             Start a project
           </p>
-          <h1 className="mt-6 max-w-3xl text-[clamp(3rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.075em]">
+          <h1 className="mt-6 max-w-3xl text-[clamp(2.75rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.06em]">
             Let’s shape a space around{" "}
             <span className="font-serif font-normal italic text-[#526c4e]">
               you.

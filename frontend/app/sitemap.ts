@@ -5,6 +5,7 @@ export const dynamic = "force-static";
 const siteUrl = "https://varatect.com";
 const publicRoutes = [
   "/",
+  "/capsules/",
   "/studio/",
   "/portfolio/",
   "/contact/",

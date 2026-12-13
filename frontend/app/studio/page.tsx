@@ -50,30 +50,36 @@ export default function StudioPage() {
           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#66785e]">
             About the studio
           </p>
-          <h1 className="mt-6 max-w-2xl text-[clamp(3rem,7vw,6.6rem)] font-medium leading-[0.92] tracking-[-0.075em]">
-            Design that feels like{" "}
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.75rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.06em]">
+            Your Space, Our{" "}
             <span className="font-serif font-normal italic text-[#526c4e]">
-              belonging.
+              Vara.
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-[#5e635c]">
-            VARATECT is an architecture and design studio that helps people
-            create, transform and improve their spaces. We offer architectural
-            design, interior design, renovation and commercial design services,
-            along with personalised design consultancy tailored to each
-            client&apos;s needs and vision.
+            At Varatect Architecture Studio, we believe every space has the
+            potential to become something meaningful.
           </p>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b6e67]">
-            We are passionate about exploring architecture, experimenting with
-            ideas and discovering new possibilities through design. We believe
-            every space has its own potential, and love bringing it to life
-            through thoughtful planning, unique concepts and meaningful design
-            solutions.
+            We are a design-focused architecture studio offering personalised
+            design consultancy for residential, commercial and renovation
+            projects. Our approach goes beyond creating buildings; we explore
+            spaces, understand individual needs and transform ideas into
+            thoughtful designs.
           </p>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b6e67]">
-            We work closely with clients throughout their design journey,
-            understanding their aspirations, exploring possibilities and
-            developing ideas into well-thought-out designs.
+            From the initial concept to the final details, we work closely with
+            our clients throughout the entire design journey, ensuring every
+            space reflects its purpose, character and vision.
+          </p>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b6e67]">
+            Driven by our passion for architecture, creativity and exploration,
+            we aim to create spaces that are not only visually distinctive but
+            also functional and meaningful.
+          </p>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-[#6b6e67]">
+            At Varatect, we don&apos;t just design spaces. We bring your vision
+            to life.
           </p>
           <Link
             href="/contact"
@@ -104,7 +110,7 @@ export default function StudioPage() {
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#66785e]">
               How we work
             </p>
-            <h2 className="mt-5 text-[clamp(2.5rem,5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.065em]">
+            <h2 className="mt-5 text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-[1] tracking-[-0.06em]">
               A clear process.
               <br />
               <span className="font-serif font-normal italic text-[#526c4e]">
@@ -144,7 +150,7 @@ export default function StudioPage() {
           </h2>
         </div>
         <Link
-          href="/#services"
+          href="/capsules/"
           className="w-fit border-b border-[#20231f]/30 pb-2 text-sm transition-colors hover:border-[#526c4e] hover:text-[#526c4e]"
         >
           Explore our divisions

@@ -64,7 +64,7 @@ export default function SiteFooter() {
                 Studio
               </Link>
               <Link
-                href="/#services"
+                href="/capsules/"
                 className="transition-colors hover:text-white"
               >
                 Divisions
