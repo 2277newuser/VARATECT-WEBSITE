@@ -9,6 +9,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "Capsules", href: "/capsules/" },
   { label: "Projects", href: "/portfolio/" },
+  { label: "Locations", href: "/architect-in-pathanamthitta/" },
   { label: "About us", href: "/studio/" },
   { label: "Contact", href: "/contact" },
 ];
@@ -119,9 +120,30 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="site-menu-button rounded-full border border-[#20231f]/15 px-4 py-2.5 text-[10px] lg:hidden"
+            className="site-menu-button inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#20231f]/15 transition-colors hover:bg-[#dfe9df] lg:hidden"
           >
-            {menuOpen ? "Close −" : "Menu +"}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-5 w-5"
+            >
+              {menuOpen ? (
+                <path
+                  d="m6 6 12 12M18 6 6 18"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 6h18M3 12h18M3 18h18"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
           </button>
         </div>
       </div>

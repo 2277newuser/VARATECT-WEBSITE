@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import ProjectBriefEntry from "../components/ProjectBriefEntry";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact VARATECT to discuss architecture, interiors, renovation or commercial design.",
-  alternates: {
-    canonical: "/contact/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Contact an Architect in Kerala | VARATECT",
+  "Discuss your home, architecture, interior design or renovation project in Pathanamthitta or elsewhere in Kerala with VARATECT.",
+  "/contact/",
+);
 
 const faqs = [
   {

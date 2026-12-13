@@ -217,15 +217,15 @@ export default function Home() {
               potential to become something meaningful.
             </p>
             <p className="mt-5 max-w-[640px] text-sm leading-7 text-[#4f574f]">
-              We create thoughtful architecture and interiors for residential,
-              commercial and renovation projects, shaped around the people who
-              use them.
+              We provide architecture, interiors and renovation design for
+              homes and businesses in Pathanamthitta and across Kerala,
+              shaped around the people who use each space.
             </p>
             <Link
-              href="/studio/"
+              href="/architect-in-pathanamthitta/"
               className="mt-8 inline-flex items-center gap-3 text-[11px] font-medium text-[#26362f] transition-colors hover:text-[#526c4e]"
             >
-              About our studio <ArrowIcon className="h-4 w-4" />
+              Architecture in Pathanamthitta <ArrowIcon className="h-4 w-4" />
             </Link>
           </motion.div>
         </div>

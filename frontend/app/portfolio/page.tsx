@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Projects & Concepts",
-  description:
-    "Explore VARATECT concept visualisations across architecture, homes, renovation and commercial design.",
-  alternates: {
-    canonical: "/portfolio/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Architecture Concepts & Projects in Kerala",
+  "Explore VARATECT architecture, residential, renovation and commercial design concepts for projects across Kerala.",
+  "/portfolio/",
+);
 
 const concepts = [
   {

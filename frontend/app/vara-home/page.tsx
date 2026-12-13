@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import DivisionPage from "../components/DivisionPage";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Vara Home | Residential Design",
-  description:
-    "Discover thoughtful home planning, architecture, interiors and landscape design with Vara Home by VARATECT.",
-  alternates: {
-    canonical: "/vara-home/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Home Design & Architecture in Kerala | Vara Home",
+  "Plan a home around your site and lifestyle with Vara Home by VARATECT. Residential architecture, interiors and landscape design across Kerala.",
+  "/vara-home/",
+);
 
 const division = {
   "number": "02",

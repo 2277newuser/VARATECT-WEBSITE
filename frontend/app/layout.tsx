@@ -12,11 +12,11 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL("https://varatect.com"),
   title: {
-    default: "VARATECT | Architecture & Interior Design in Kerala",
+    default: "Architecture Firm in Kerala | VARATECT",
     template: "%s | VARATECT",
   },
   description:
-    "Architecture, interior design, home planning and renovation by VARATECT, a design studio serving clients across Kerala.",
+    "VARATECT provides architecture, home design, interiors and renovation for projects in Pathanamthitta and across Kerala.",
   applicationName: "VARATECT",
   alternates: {
     canonical: "/",
@@ -25,16 +25,46 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "VARATECT",
     url: "https://varatect.com",
-    title: "VARATECT | Architecture & Interior Design in Kerala",
+    title: "Architecture Firm in Kerala | VARATECT",
     description:
-      "Architecture, interior design, home planning and renovation by VARATECT, serving clients across Kerala.",
+      "Architecture, home design, interiors and renovation for projects in Pathanamthitta and across Kerala.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VARATECT | Architecture & Interior Design in Kerala",
+    title: "Architecture Firm in Kerala | VARATECT",
     description:
-      "Architecture, interior design, home planning and renovation by VARATECT, serving clients across Kerala.",
+      "Architecture, home design, interiors and renovation for projects in Pathanamthitta and across Kerala.",
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "VARATECT",
+  url: "https://varatect.com/",
+  logo: "https://varatect.com/images/varatect-logo.png",
+  email: "studiovaratect@gmail.com",
+  sameAs: [
+    "https://www.instagram.com/varatect/",
+    "https://www.linkedin.com/company/107967548/",
+  ],
+  areaServed: [
+    {
+      "@type": "AdministrativeArea",
+      name: "Kerala",
+    },
+    {
+      "@type": "City",
+      name: "Pathanamthitta",
+    },
+  ],
+  knowsAbout: [
+    "Architecture",
+    "Residential design",
+    "Interior design",
+    "Renovation",
+    "Commercial design",
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -44,6 +74,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MotionConfig reducedMotion="user">
           <ThemeProvider>
             <BrandLoader />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(organizationJsonLd),
+              }}
+            />
             {children}
             <FloatingWhatsAppButton />
           </ThemeProvider>

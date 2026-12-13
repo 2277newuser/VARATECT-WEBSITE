@@ -64,6 +64,12 @@ export default function SiteFooter() {
                 Studio
               </Link>
               <Link
+                href="/architect-in-pathanamthitta/"
+                className="transition-colors hover:text-white"
+              >
+                Pathanamthitta
+              </Link>
+              <Link
                 href="/capsules/"
                 className="transition-colors hover:text-white"
               >

@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import DivisionPage from "../components/DivisionPage";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Vara BIZ | Commercial Design",
-  description:
-    "Explore commercial architecture and design for offices, retail, showrooms and other business spaces with Vara BIZ by VARATECT.",
-  alternates: {
-    canonical: "/vara-biz/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Commercial Design in Kerala | Vara BIZ",
+  "Vara BIZ by VARATECT designs commercial spaces, offices, retail, showrooms and restaurants for businesses across Kerala.",
+  "/vara-biz/",
+);
 
 const division = {
   "number": "04",

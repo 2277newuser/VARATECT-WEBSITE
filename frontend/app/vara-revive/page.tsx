@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import DivisionPage from "../components/DivisionPage";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Vara Revive | Renovation & Restoration",
-  description:
-    "Reimagine existing spaces through renovation, restoration and interior remodelling with Vara Revive by VARATECT.",
-  alternates: {
-    canonical: "/vara-revive/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Home Renovation & Remodelling | Vara Revive",
+  "Vara Revive by VARATECT plans home renovations, restoration, exterior transformations and interior remodelling across Kerala.",
+  "/vara-revive/",
+);
 
 const division = {
   "number": "03",

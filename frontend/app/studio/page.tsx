@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "About the Studio",
-  description:
-    "Learn about VARATECT’s considered approach to architecture, interiors, renovation and commercial design.",
-  alternates: {
-    canonical: "/studio/",
-  },
-};
+export const metadata = createPageMetadata(
+  "About VARATECT Architecture Studio in Kerala",
+  "Meet VARATECT, a design-focused architecture studio offering residential, commercial, interior and renovation design across Kerala.",
+  "/studio/",
+);
 
 const principles = [
   {

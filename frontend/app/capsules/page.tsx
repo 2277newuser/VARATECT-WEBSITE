@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { createPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: "Our Capsules",
-  description:
-    "Explore VARATECT's four design divisions for architecture, homes, renovation and commercial spaces.",
-  alternates: {
-    canonical: "/capsules/",
-  },
-};
+export const metadata = createPageMetadata(
+  "Architecture & Design Services in Kerala",
+  "Explore VARATECT's architecture, home design, renovation and commercial design services for projects in Pathanamthitta and Kerala.",
+  "/capsules/",
+);
 
 const capsules = [
   {
