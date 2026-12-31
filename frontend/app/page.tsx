@@ -143,7 +143,7 @@ export default function Home() {
         >
           <p className="mb-7 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#435546]">
             <span className="h-px w-8 bg-[#526c4e]" />
-            Architecture · Interiors · Spatial design
+            Architecture · Interiors · Landscape design
           </p>
           <h1 className="max-w-[680px] text-[clamp(3.35rem,6vw,6.6rem)] font-medium leading-[0.9] tracking-[-0.075em]">
             Your space,

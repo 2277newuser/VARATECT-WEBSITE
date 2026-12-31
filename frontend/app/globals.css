@@ -95,29 +95,22 @@ video {
   animation: brand-trace-fade 0.25s ease-out 2.75s both;
 }
 
-.brand-loader__trace-path {
-  fill: none;
-  stroke: #fffaf3;
-  stroke-width: 16;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation-name: brand-trace-draw;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
+.brand-loader__trace-source,
+.brand-loader__trace-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-loader__trace-source {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .brand-loader__wordmark {
-  clip-path: inset(85% 0 0);
-  opacity: 0;
-  animation: brand-wordmark-appear 0.65s ease-out 3.25s both;
-}
-
-@keyframes brand-trace-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+  clip-path: inset(85% 100% 0 0);
+  animation: brand-wordmark-draw 0.75s ease-out 3s both;
 }
 
 @keyframes brand-mark-appear {
@@ -132,9 +125,9 @@ video {
   }
 }
 
-@keyframes brand-wordmark-appear {
+@keyframes brand-wordmark-draw {
   to {
-    opacity: 1;
+    clip-path: inset(85% 0 0 0);
   }
 }
 
@@ -169,7 +162,6 @@ video {
 
   .brand-loader__mark-image,
   .brand-loader__trace,
-  .brand-loader__trace-path,
   .brand-loader__wordmark {
     animation: none !important;
   }

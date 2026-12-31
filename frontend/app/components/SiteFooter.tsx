@@ -43,7 +43,7 @@ export default function SiteFooter() {
                 VARATECT<span className="text-[#c5d5bd]">.</span>
               </span>
               <span className="mt-1.5 block text-[8px] uppercase tracking-[0.2em] text-white/50">
-                Architecture &amp; design
+                Architecture Studio
               </span>
             </Link>
             <p className="mt-5 max-w-[320px] text-sm leading-6 text-white/60">

@@ -41,7 +41,7 @@ export default function SiteHeader() {
               VARATECT
             </span>
             <span className="site-header-descriptor mt-1.5 block text-[9px] uppercase tracking-[0.14em] text-[#4f5a50]">
-              Architecture &amp; design
+              Architecture Studio
             </span>
           </span>
         </Link>
