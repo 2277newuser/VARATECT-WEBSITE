@@ -13,44 +13,44 @@ const services = [
   {
     number: "01",
     name: "Vara Pro",
+    logo: "/images/varapro.png",
     tagline: "Your Vision, Our Signature",
     description:
       "Premium architecture, bespoke interiors and exceptional spatial experiences.",
     href: "/vara-pro",
-    logo: "/images/varapro.png",
     image: "/images/varatect-facade-concept.webp",
     imageAlt: "Contemporary architectural facade concept",
   },
   {
     number: "02",
     name: "Vara Home",
+    logo: "/images/varahome.png",
     tagline: "Your Dream, Our Design",
     description:
       "Thoughtfully designed homes shaped around your lifestyle and individuality.",
     href: "/vara-home",
-    logo: "/images/varahome.png",
     image: "/images/varatect-residential-visualisation.webp",
     imageAlt: "Residential architecture surrounded by greenery",
   },
   {
     number: "03",
     name: "Vara Revive",
+    logo: "/images/vararevive.png",
     tagline: "Your Past, Our Vision",
     description:
       "Renewing existing spaces into functional and inspiring environments.",
     href: "/vara-revive",
-    logo: "/images/vararevive.png",
     image: "/images/varatect-entry-concept.webp",
     imageAlt: "Refined architectural entry concept",
   },
   {
     number: "04",
     name: "Vara BIZ",
+    logo: "/images/varabis.png",
     tagline: "Your Brand, Our Balance",
     description:
       "Innovative commercial spaces shaped around your brand and business vision.",
     href: "/vara-biz",
-    logo: "/images/varabis.png",
     image: "/images/varatect-commercial-visualisation.webp",
     imageAlt: "Contemporary commercial architecture visualisation",
   },
@@ -313,21 +313,18 @@ export default function Home() {
                   <span className="absolute left-4 top-4 rounded-full bg-[#e8efe7]/95 px-3 py-1.5 text-[9px] font-medium tracking-[0.12em] text-[#555950] shadow-sm">
                     Concept · {service.number} / 04
                   </span>
-                  <h3 className="absolute bottom-5 left-5 text-2xl font-medium tracking-[-0.045em] text-[#fffaf3] sm:text-[1.7rem]">
-                    {service.name}
-                  </h3>
-                  <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#e8efe7] text-[#26362f] transition-colors group-hover:bg-[#526c4e] group-hover:text-white">
-                    <ArrowIcon className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
                   <Image
                     src={service.logo}
                     alt={`${service.name} logo`}
                     width={140}
                     height={50}
-                    className="mb-4 h-10 w-32 object-contain object-left"
+                    className="absolute bottom-4 left-5 h-10 w-32 object-contain object-left drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:h-12 sm:w-36"
                   />
+                  <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#e8efe7] text-[#26362f] transition-colors group-hover:bg-[#526c4e] group-hover:text-white">
+                    <ArrowIcon className="h-4 w-4" />
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
                   <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-[#526c4e]">
                     {service.tagline}
                   </p>
