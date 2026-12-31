@@ -106,6 +106,17 @@ video {
   animation-play-state: paused;
 }
 
+.division-option:has(input:checked) .division-option-card {
+  border-color: #526c4e;
+  background: #dfe9df;
+  box-shadow: 0 8px 24px rgb(82 108 78 / 18%);
+  transform: translateY(-2px);
+}
+
+.division-option:has(input:checked) .division-check {
+  display: flex;
+}
+
 @keyframes maintenance-scroll {
   to {
     transform: translateX(-50%);
@@ -277,6 +288,18 @@ video {
 
 [data-site-theme="dark"] .site-mobile-nav {
   border-color: rgb(237 242 235 / 14%);
+}
+
+[data-site-theme="dark"] .division-option-card {
+  border-color: rgb(237 242 235 / 18%);
+  background: rgb(255 255 255 / 6%);
+  color: #edf2eb;
+}
+
+[data-site-theme="dark"] .division-option:has(input:checked) .division-option-card {
+  border-color: #b6cba9 !important;
+  background: rgb(182 203 169 / 16%) !important;
+  box-shadow: 0 8px 24px rgb(182 203 169 / 12%);
 }
 
 [data-site-theme="dark"] main.home-page {

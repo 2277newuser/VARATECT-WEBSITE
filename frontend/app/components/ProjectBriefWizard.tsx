@@ -7,10 +7,7 @@ type ProjectBrief = {
   division: string;
   spaceType: string;
   location: string;
-  stage: string;
-  timeline: string;
   area: string;
-  budget: string;
   priorities: string[];
   vision: string;
   requirements: string;
@@ -23,10 +20,7 @@ const initialBrief: ProjectBrief = {
   division: "",
   spaceType: "",
   location: "",
-  stage: "",
-  timeline: "",
   area: "",
-  budget: "",
   priorities: [],
   vision: "",
   requirements: "",
@@ -71,17 +65,45 @@ const priorities = [
   "Something else",
 ];
 
+const keralaDistricts = [
+  "Alappuzha",
+  "Ernakulam",
+  "Idukki",
+  "Kannur",
+  "Kasaragod",
+  "Kollam",
+  "Kottayam",
+  "Kozhikode",
+  "Malappuram",
+  "Palakkad",
+  "Pathanamthitta",
+  "Thiruvananthapuram",
+  "Thrissur",
+  "Wayanad",
+];
+
+const projectTypes = [
+  "Home Design",
+  "Renovation",
+  "Commercial Design",
+  "Landscape Design",
+  "Interior Design",
+];
+
+const areaRanges = [
+  "1000–2000 sq ft",
+  "2000–3000 sq ft",
+  "Upto 3000 sq ft",
+];
+
 function formatBrief(brief: ProjectBrief) {
   return [
     "VARATECT PROJECT BRIEF",
     "",
     `Service: ${brief.division || "Not specified"}`,
     `Space type: ${brief.spaceType || "Not specified"}`,
-    `Location: ${brief.location || "Not specified"}`,
-    `Project stage: ${brief.stage || "Not specified"}`,
-    `Timeline: ${brief.timeline || "Not specified"}`,
+    `Project district: ${brief.location || "Not specified"}`,
     `Approximate area: ${brief.area || "Not specified"}`,
-    `Budget: ${brief.budget || "Not specified"}`,
     `Priorities: ${brief.priorities.join(", ") || "Not specified"}`,
     "",
     "THE VISION",
@@ -221,25 +243,13 @@ export default function ProjectBriefWizard({
               title="Project"
               rows={[
                 ["Service", brief.division],
-                ["Space", brief.spaceType],
-                ["Location", brief.location],
-                ["Stage", brief.stage],
+                ["Project type", brief.spaceType],
+                ["District", brief.location],
+                ["Approximate area", brief.area],
               ]}
               onEdit={() => {
                 setReviewing(false);
                 setStep(0);
-              }}
-            />
-            <ReviewCard
-              title="Timeline & scale"
-              rows={[
-                ["Timeline", brief.timeline],
-                ["Approximate area", brief.area],
-                ["Budget", brief.budget],
-              ]}
-              onEdit={() => {
-                setReviewing(false);
-                setStep(1);
               }}
             />
             <ReviewCard
@@ -326,9 +336,9 @@ export default function ProjectBriefWizard({
               <p className="mt-1 text-xs text-[#74756e]">
                 Choose the closest fit. We can help refine it together.
               </p>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid items-stretch gap-3 sm:grid-cols-2">
                 {divisions.map((division) => (
-                  <label key={division.name} className="cursor-pointer">
+                  <label key={division.name} className="division-option h-full cursor-pointer">
                     <input
                       type="radio"
                       name="division"
@@ -340,20 +350,31 @@ export default function ProjectBriefWizard({
                       }
                       className="peer sr-only"
                     />
-                    <span className="block rounded-2xl border border-[#26362f]/10 bg-white/70 p-4 transition-colors peer-checked:border-[#526c4e] peer-checked:bg-[#dfe9df] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#526c4e]">
-                      <span className="flex items-center gap-3">
+                    <span className="division-option-card relative flex min-h-[112px] h-full flex-col rounded-2xl border-2 border-[#26362f]/10 bg-white/70 p-4 transition-all duration-200 peer-checked:border-[#526c4e] peer-checked:bg-[#dfe9df] peer-checked:shadow-[0_8px_24px_rgba(82,108,78,0.16)] peer-checked:[&_.division-check]:flex peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#526c4e]">
+                      <span
+                        aria-hidden="true"
+                        className="division-check absolute right-3 top-3 hidden h-6 w-6 items-center justify-center rounded-full bg-[#526c4e] text-white"
+                      >
+                        <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5">
+                          <path
+                            d="m5 10 3 3 7-7"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="flex h-10 items-center pr-7">
                         <Image
                           src={division.logo}
-                          alt=""
-                          width={84}
-                          height={32}
-                          className="h-8 w-[84px] object-contain object-left"
+                          alt={`${division.name} logo`}
+                          width={112}
+                          height={42}
+                          className="h-10 w-[112px] shrink-0 object-contain object-left"
                         />
-                        <span className="text-sm font-medium">
-                          {division.name}
-                        </span>
                       </span>
-                      <span className="mt-1 block text-xs text-[#74756e]">
+                      <span className="mt-2 block min-h-[32px] text-xs leading-5 text-[#74756e]">
                         {division.detail}
                       </span>
                     </span>
@@ -361,25 +382,6 @@ export default function ProjectBriefWizard({
                 ))}
               </div>
 
-              <label className="mt-6 block">
-                <span className="text-xs font-medium">What kind of space is it?</span>
-                <select
-                  required
-                  value={brief.spaceType}
-                  onChange={(event) =>
-                    updateField("spaceType", event.target.value)
-                  }
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm text-[#20231f] outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                >
-                  <option value="">Choose a space type</option>
-                  <option>House or villa</option>
-                  <option>Apartment</option>
-                  <option>Office or workspace</option>
-                  <option>Retail or showroom</option>
-                  <option>Restaurant or hospitality</option>
-                  <option>Other</option>
-                </select>
-              </label>
             </fieldset>
           )}
 
@@ -387,81 +389,57 @@ export default function ProjectBriefWizard({
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="sm:col-span-2">
                 <span className="text-xs font-medium">
-                  Where is the project?
+                  Project district
                 </span>
-                <input
+                <select
+                  required
                   value={brief.location}
                   onChange={(event) =>
                     updateField("location", event.target.value)
                   }
-                  placeholder="City or area is enough for now"
-                  autoComplete="address-level2"
                   className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
+                >
+                  <option value="">Choose a district</option>
+                  {keralaDistricts.map((district) => (
+                    <option key={district}>{district}</option>
+                  ))}
+                </select>
               </label>
 
               <label>
                 <span className="text-xs font-medium">
-                  Which stage are you at?
+                  Project type
                 </span>
                 <select
                   required
-                  value={brief.stage}
-                  onChange={(event) => updateField("stage", event.target.value)}
+                  value={brief.spaceType}
+                  onChange={(event) =>
+                    updateField("spaceType", event.target.value)
+                  }
                   className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
                 >
-                  <option value="">Choose a stage</option>
-                  <option>Exploring ideas</option>
-                  <option>Site or property identified</option>
-                  <option>Already own or occupy the space</option>
-                  <option>Ready to begin design</option>
+                  <option value="">Choose a project type</option>
+                  {projectTypes.map((projectType) => (
+                    <option key={projectType}>{projectType}</option>
+                  ))}
                 </select>
               </label>
 
               <label>
                 <span className="text-xs font-medium">
-                  When would you like to begin?
+                  Approximate area
                 </span>
                 <select
-                  value={brief.timeline}
-                  onChange={(event) =>
-                    updateField("timeline", event.target.value)
-                  }
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                >
-                  <option value="">Not sure yet</option>
-                  <option>As soon as possible</option>
-                  <option>Within 1–3 months</option>
-                  <option>Within 3–6 months</option>
-                  <option>More than 6 months</option>
-                  <option>Flexible</option>
-                </select>
-              </label>
-
-              <label>
-                <span className="text-xs font-medium">
-                  Approximate area <span className="text-[#8b9087]">(optional)</span>
-                </span>
-                <input
+                  required
                   value={brief.area}
                   onChange={(event) => updateField("area", event.target.value)}
-                  placeholder="For example, 150 m² or 3 bedrooms"
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
-              </label>
-
-              <label>
-                <span className="text-xs font-medium">
-                  Budget range <span className="text-[#8b9087]">(optional)</span>
-                </span>
-                <input
-                  value={brief.budget}
-                  onChange={(event) =>
-                    updateField("budget", event.target.value)
-                  }
-                  placeholder="A rough range or “not decided”"
-                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none placeholder:text-[#9b9f98] focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
-                />
+                  className="mt-2 w-full rounded-xl border border-[#26362f]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#526c4e] focus:ring-2 focus:ring-[#526c4e]/15"
+                >
+                  <option value="">Choose an approximate area</option>
+                  {areaRanges.map((areaRange) => (
+                    <option key={areaRange}>{areaRange}</option>
+                  ))}
+                </select>
               </label>
             </div>
           )}
