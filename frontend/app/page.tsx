@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import { motion } from "motion/react";
+import MaintenanceAnnouncement from "./components/MaintenanceAnnouncement";
 import ProcessFlowChart from "./components/ProcessFlowChart";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -117,6 +119,7 @@ export default function Home() {
 
   return (
     <main className="home-page overflow-hidden bg-[#e8efe7] text-[#20231f]">
+      <Script src="/new-year-intro.js" strategy="afterInteractive" />
       <SiteHeader />
 
       <section id="home" className="relative isolate mx-auto grid max-w-[1440px] gap-9 px-5 pb-10 pt-9 sm:px-8 md:grid-cols-[0.88fr_1.12fr] md:items-center md:gap-10 md:py-12 lg:gap-16 lg:px-14 lg:py-16">
@@ -211,6 +214,8 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
+
+      <MaintenanceAnnouncement />
 
       <section id="studio" className="scroll-mt-24 bg-[#dfe9df]">
         <div className="mx-auto grid max-w-[1440px] gap-9 px-5 py-16 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:py-24 lg:px-14 lg:py-28">

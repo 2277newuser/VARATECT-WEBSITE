@@ -121,9 +121,21 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="site-menu-button rounded-full border border-[#20231f]/15 px-4 py-2.5 text-[10px] lg:hidden"
+            className="site-menu-button inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#20231f]/15 transition-colors hover:bg-[#dfe9df] lg:hidden"
           >
-            {menuOpen ? "Close −" : "Menu +"}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-5 w-5"
+            >
+              <path
+                d={menuOpen ? "M5 5 19 19M19 5 5 19" : "M4 7h16M4 12h16M4 17h16"}
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </button>
         </div>
       </div>

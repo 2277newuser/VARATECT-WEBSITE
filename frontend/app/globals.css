@@ -67,6 +67,51 @@ video {
   animation: brand-loader-exit 5s ease-in-out both;
 }
 
+.maintenance-announcement {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(32 35 31 / 12%);
+  background: #26362f;
+  color: #eef3ea;
+}
+
+.maintenance-announcement__viewport {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.maintenance-announcement__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: maintenance-scroll 22s linear infinite;
+}
+
+.maintenance-announcement__track span {
+  white-space: nowrap;
+  padding-right: 5rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.maintenance-announcement__viewport:hover .maintenance-announcement__track {
+  animation-play-state: paused;
+}
+
+@keyframes maintenance-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .brand-loader__logo {
   position: relative;
   aspect-ratio: 2139 / 1266;
@@ -153,6 +198,10 @@ video {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .maintenance-announcement__track {
+    animation: none;
   }
 
   .brand-loader {
