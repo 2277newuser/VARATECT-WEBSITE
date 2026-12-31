@@ -33,6 +33,27 @@ export default function DivisionPage({ division }: { division: Division }) {
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   };
 
+  const process = [
+    {
+      number: "01",
+      title: "Understand",
+      description:
+        "We begin with your brief, the site and the needs behind your project.",
+    },
+    {
+      number: "02",
+      title: "Explore",
+      description:
+        "We develop a clear direction for the space, its function and its character.",
+    },
+    {
+      number: "03",
+      title: "Refine",
+      description:
+        "We bring the chosen ideas together through considered plans and details.",
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-[#e8efe7] text-[#20231f]">
       <ScrollProgress />
@@ -106,6 +127,37 @@ export default function DivisionPage({ division }: { division: Division }) {
             </div>
           </div>
         </motion.div>
+      </section>
+
+      <section className="bg-[#dfe9df] px-5 py-20 md:px-10 md:py-28">
+        <div className="mx-auto max-w-[1440px]">
+          <motion.div {...fadeUp}>
+            <p className="text-[10px] tracking-[.25em] text-neutral-500">
+              A CONSIDERED PROCESS
+            </p>
+            <h2 className="mt-5 max-w-2xl text-4xl font-light leading-tight tracking-[-.05em] md:text-6xl">
+              From first conversation to <span className="italic">clear direction.</span>
+            </h2>
+          </motion.div>
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            {process.map((item, index) => (
+              <motion.div
+                key={item.number}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: index * 0.1 }}
+                className="border-t border-black/15 pt-5"
+              >
+                <p className="text-xs text-neutral-400">{item.number}</p>
+                <h3 className="mt-5 text-2xl font-light tracking-[-.04em]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-6 text-neutral-600">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="bg-[#26362f] px-5 py-20 text-[#f5f3ed] md:px-10 md:py-28">

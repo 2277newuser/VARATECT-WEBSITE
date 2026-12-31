@@ -60,8 +60,14 @@ export default function SiteFooter() {
               aria-label="Footer navigation"
               className="mt-5 flex flex-col items-start gap-3 text-sm text-white/65"
             >
-              <Link href="/studio" className="transition-colors hover:text-white">
+              <Link href="/studio/" className="transition-colors hover:text-white">
                 Studio
+              </Link>
+              <Link
+                href="/architect-in-pathanamthitta/"
+                className="transition-colors hover:text-white"
+              >
+                Pathanamthitta
               </Link>
               <Link
                 href="/#services"
@@ -70,13 +76,19 @@ export default function SiteFooter() {
                 Divisions
               </Link>
               <Link
-                href="/portfolio"
+                href="/capsules/"
+                className="transition-colors hover:text-white"
+              >
+                Capsules
+              </Link>
+              <Link
+                href="/portfolio/"
                 className="transition-colors hover:text-white"
               >
                 Concept gallery
               </Link>
               <Link
-                href="/contact"
+                href="/contact/"
                 className="transition-colors hover:text-white"
               >
                 Contact

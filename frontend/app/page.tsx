@@ -15,6 +15,7 @@ const services = [
     description:
       "Premium architecture, bespoke interiors and exceptional spatial experiences.",
     href: "/vara-pro",
+    logo: "/images/varapro.png",
     image: "/images/varatect-facade-concept.webp",
     imageAlt: "Contemporary architectural facade concept",
   },
@@ -25,6 +26,7 @@ const services = [
     description:
       "Thoughtfully designed homes shaped around your lifestyle and individuality.",
     href: "/vara-home",
+    logo: "/images/varahome.png",
     image: "/images/varatect-residential-visualisation.webp",
     imageAlt: "Residential architecture surrounded by greenery",
   },
@@ -35,6 +37,7 @@ const services = [
     description:
       "Renewing existing spaces into functional and inspiring environments.",
     href: "/vara-revive",
+    logo: "/images/vararevive.png",
     image: "/images/varatect-entry-concept.webp",
     imageAlt: "Refined architectural entry concept",
   },
@@ -45,6 +48,7 @@ const services = [
     description:
       "Innovative commercial spaces shaped around your brand and business vision.",
     href: "/vara-biz",
+    logo: "/images/varabis.png",
     image: "/images/varatect-commercial-visualisation.webp",
     imageAlt: "Contemporary commercial architecture visualisation",
   },
@@ -236,6 +240,13 @@ export default function Home() {
               design solutions.
             </p>
             <Link
+              href="/architect-in-pathanamthitta/"
+              className="mt-6 inline-flex items-center gap-2 text-[11px] font-medium text-[#526c4e] transition-colors hover:text-[#26362f]"
+            >
+              Architecture and design in Pathanamthitta
+              <ArrowIcon className="h-4 w-4" />
+            </Link>
+            <Link
               href="#approach"
               className="mt-8 inline-flex items-center gap-3 text-[11px] font-medium text-[#26362f] transition-colors hover:text-[#526c4e]"
             >
@@ -305,6 +316,13 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
+                  <Image
+                    src={service.logo}
+                    alt={`${service.name} logo`}
+                    width={140}
+                    height={50}
+                    className="mb-4 h-10 w-32 object-contain object-left"
+                  />
                   <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-[#526c4e]">
                     {service.tagline}
                   </p>

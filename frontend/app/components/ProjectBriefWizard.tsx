@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type ProjectBrief = {
@@ -40,18 +41,22 @@ const divisions = [
   {
     name: "Vara Pro",
     detail: "Architecture, interiors & consultancy",
+    logo: "/images/varapro.png",
   },
   {
     name: "Vara Home",
     detail: "Home planning, interiors & landscape",
+    logo: "/images/varahome.png",
   },
   {
     name: "Vara Revive",
     detail: "Renovation, remodelling & restoration",
+    logo: "/images/vararevive.png",
   },
   {
     name: "Vara BIZ",
     detail: "Offices, retail & commercial spaces",
+    logo: "/images/varabis.png",
   },
 ];
 
@@ -150,6 +155,13 @@ export default function ProjectBriefWizard({
   const emailHref = `mailto:studiovaratect@gmail.com?subject=${encodeURIComponent(
     `Project enquiry — ${brief.division}`,
   )}&body=${encodeURIComponent(formatBrief(brief))}`;
+  const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
+    /\D/g,
+    "",
+  );
+  const whatsappHref = /^\d{8,15}$/.test(whatsappNumber)
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(formatBrief(brief))}`
+    : undefined;
 
   return (
     <div className="mx-auto max-w-[1040px] rounded-3xl border border-[#26362f]/10 bg-[#f1f5ef] p-5 shadow-[0_16px_50px_rgba(32,35,31,0.07)] sm:p-8 md:p-10">
@@ -258,9 +270,9 @@ export default function ProjectBriefWizard({
 
           <div className="mt-8 flex flex-col gap-4 border-t border-[#26362f]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-xs leading-5 text-[#74756e]">
-              Your answers stay in this browser until you open your email app.
-              Review the draft there and attach plans or inspiration images if
-              you have them.
+              Your answers stay in this browser until you choose email or
+              WhatsApp. Review the draft there and attach plans or inspiration
+              images if you have them.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
@@ -276,6 +288,16 @@ export default function ProjectBriefWizard({
               >
                 Open email draft
               </a>
+              {whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-[#526c4e] px-5 py-3 text-center text-xs font-medium text-white transition-colors hover:bg-[#3f563d]"
+                >
+                  Send on WhatsApp
+                </a>
+              )}
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -319,8 +341,17 @@ export default function ProjectBriefWizard({
                       className="peer sr-only"
                     />
                     <span className="block rounded-2xl border border-[#26362f]/10 bg-white/70 p-4 transition-colors peer-checked:border-[#526c4e] peer-checked:bg-[#dfe9df] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#526c4e]">
-                      <span className="block text-sm font-medium">
-                        {division.name}
+                      <span className="flex items-center gap-3">
+                        <Image
+                          src={division.logo}
+                          alt=""
+                          width={84}
+                          height={32}
+                          className="h-8 w-[84px] object-contain object-left"
+                        />
+                        <span className="text-sm font-medium">
+                          {division.name}
+                        </span>
                       </span>
                       <span className="mt-1 block text-xs text-[#74756e]">
                         {division.detail}

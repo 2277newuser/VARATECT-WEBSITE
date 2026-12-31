@@ -7,10 +7,12 @@ import { useSiteTheme } from "./ThemeProvider";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Studio", href: "/studio" },
+  { label: "Studio", href: "/studio/" },
   { label: "Divisions", href: "/#services" },
-  { label: "Concepts", href: "/portfolio" },
-  { label: "Contact", href: "/contact" },
+  { label: "Capsules", href: "/capsules/" },
+  { label: "Concepts", href: "/portfolio/" },
+  { label: "Locations", href: "/architect-in-pathanamthitta/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export default function SiteHeader() {
@@ -61,7 +63,7 @@ export default function SiteHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href="/contact"
+            href="/contact/"
             className="site-header-cta hidden items-center rounded-full bg-[#26362f] px-5 py-3 text-[10px] font-medium tracking-[0.04em] text-white transition-colors hover:bg-[#526c4e] md:inline-flex"
           >
             Start a project
